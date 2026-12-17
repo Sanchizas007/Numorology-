@@ -31,14 +31,13 @@
     const total = dv + mv + yv, tc = chain(total);
     return {
       n: tc.at(-1), total, parts: { d: dv, m: mv, y: yv },
-      karmic: karmicIn(tc),
-      formula: `день ${d}→${dv} · месяц ${m}→${mv} · год ${y}→${yv} = ${total} → ${tc.at(-1)}`
+      karmic: karmicIn(tc)
     };
   }
 
   function birthday(birth) {
     const d = split(birth)[2], c = chain(d);
-    return { n: c.at(-1), day: d, karmic: KARMIC.includes(d) ? d : null, formula: `${d} → ${c.at(-1)}` };
+    return { n: c.at(-1), day: d, karmic: KARMIC.includes(d) ? d : null };
   }
 
   /* ───────── Имя: таблица букв (А=1 … Я=6, циклически), гласные/согласные ───────── */

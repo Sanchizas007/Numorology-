@@ -2,45 +2,49 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10120f"><meta name="description" content="NUMEN — интерактивная обсерватория чисел: матрица рождения, циклы, совместимость и личная карта удачи.">
-<meta property="og:title" content="NUMEN — Атлас чисел"><meta property="og:description" content="Орбитальная карта твоих чисел: матрица, циклы, связь двух людей и карта удачи. Всё считается прямо в браузере.">
+<meta name="theme-color" content="#10120f"><meta name="description" content="NUMEN — an interactive observatory of numbers: birth matrix, cycles, compatibility and a personal luck map.">
+<meta property="og:title" content="NUMEN — Atlas of numbers"><meta property="og:description" content="An orbital map of your numbers: matrix, cycles, compatibility of two people and a luck map. Everything is calculated right in your browser.">
 <meta property="og:image" content="cosmos.jpg"><meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310120f'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='9' fill='none' stroke='%23dbf987' stroke-width='2' transform='rotate(-37 32 32)'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='9' fill='none' stroke='%23dbf987' stroke-width='2' transform='rotate(37 32 32)'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23dbf987'/%3E%3C/svg%3E">
-<title>NUMEN — Атлас чисел</title>
+<title>NUMEN</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="extra.css">
 </head>
-<body>
+<body class="gate">
 <div class="ambient"></div>
 <canvas id="bg" aria-hidden="true"></canvas>
 <header class="header">
-  <a href="#home" class="brand" aria-label="NUMEN, главная"><span class="brandmark"><i></i><i></i><i></i><b></b></span><span>NUMEN<span class="branddot">.</span><small>АТЛАС ЧИСЕЛ</small></span></a>
-  <nav id="nav" aria-label="Разделы">
-    <button data-page="home" class="active"><span>◉</span> Обсерватория</button>
-    <button data-page="matrix"><span>▦</span> Матрица</button>
-    <button data-page="synastry"><span>◎</span> Связь</button>
-    <button data-page="cycles"><span>◷</span> Циклы</button>
-    <button data-page="fortune"><span>✧</span> Удача</button>
-    <button data-page="atlas"><span>✳</span> Атлас</button>
-    <button data-page="journal"><span>▤</span> Журнал</button>
+  <a href="#home" class="brand" data-i18n-aria="brand.aria"><span class="brandmark"><i></i><i></i><i></i><b></b></span><span>NUMEN<span class="branddot">.</span><small data-i18n="brand.sub"></small></span></a>
+  <nav id="nav" data-i18n-aria="nav.aria">
+    <button data-page="home" class="active"><span>◉</span> <em data-i18n="nav.home"></em></button>
+    <button data-page="matrix"><span>▦</span> <em data-i18n="nav.matrix"></em></button>
+    <button data-page="synastry"><span>◎</span> <em data-i18n="nav.synastry"></em></button>
+    <button data-page="cycles"><span>◷</span> <em data-i18n="nav.cycles"></em></button>
+    <button data-page="fortune"><span>✧</span> <em data-i18n="nav.fortune"></em></button>
+    <button data-page="atlas"><span>✳</span> <em data-i18n="nav.atlas"></em></button>
+    <button data-page="journal"><span>▤</span> <em data-i18n="nav.journal"></em></button>
   </nav>
-  <button class="profile" id="profileButton" aria-label="Редактировать профиль"><span class="avatar" id="initial">А</span><span class="profiletext"><b id="profileName">Алекс</b><small>Мой профиль</small></span><span class="chevron">⌄</span></button>
+  <div class="header-end">
+    <div class="langswitch" role="group" data-i18n-aria="lang.aria"><button data-setlang="ru">RU</button><button data-setlang="en">EN</button></div>
+    <button class="profile" id="profileButton" data-i18n-aria="profile.aria"><span class="avatar" id="initial">A</span><span class="profiletext"><b id="profileName"></b><small data-i18n="profile.label"></small></span><span class="chevron">⌄</span></button>
+  </div>
 </header>
 <main id="app" tabindex="-1"></main>
-<noscript><p style="padding:30px;text-align:center">NUMEN работает на JavaScript — включи его в браузере.</p></noscript>
-<footer><span><b>NUMEN.</b> &nbsp; Числа как язык саморефлексии.</span><span>Символические интерпретации, не научный прогноз.</span></footer>
+<noscript><p style="padding:30px;text-align:center">NUMEN needs JavaScript — please enable it in your browser. / NUMEN работает на JavaScript — включи его в браузере.</p></noscript>
+<footer><span><b>NUMEN.</b> &nbsp; <i data-i18n="footer.l"></i></span><span data-i18n="footer.r"></span></footer>
 <dialog id="profileDialog">
-<form id="profileForm" method="dialog"><button type="button" class="close" id="closeProfile" aria-label="Закрыть">×</button>
-<div class="kicker">ЛИЧНЫЙ ПРОФИЛЬ</div><h2>Точка отсчёта.</h2><p class="muted">Введи имя и дату рождения, чтобы построить свой атлас.</p>
-<label>Полное имя<input name="name" id="nameInput" maxlength="60" required placeholder="Александр" autocomplete="given-name"></label>
-<label>Дата рождения<input name="birth" id="birthInput" type="date" min="1900-01-01" required></label>
-<button class="primary wide" type="submit">Построить мою карту <span>✳</span></button>
-<button class="ghost wide" type="button" id="demoButton">Сначала посмотреть демо</button>
-<p class="notice">Всё считается прямо в браузере. Данные остаются на этом устройстве и никуда не отправляются.</p>
+<form id="profileForm" method="dialog"><button type="button" class="close" id="closeProfile" data-i18n-aria="dlg.close">×</button>
+<div class="kicker" data-i18n="dlg.kicker"></div><h2 data-i18n="dlg.title"></h2><p class="muted" data-i18n="dlg.lead"></p>
+<label><span data-i18n="dlg.name"></span><input name="name" id="nameInput" maxlength="60" required data-i18n-ph="dlg.namePh" autocomplete="off"></label>
+<label><span data-i18n="dlg.birth"></span><input name="birth" id="birthInput" type="date" min="1900-01-01" required></label>
+<button class="primary wide" type="submit"><span data-i18n="dlg.submit"></span> <span>✳</span></button>
+<p class="notice" data-i18n="dlg.notice"></p>
 </form></dialog>
 <div id="toast" role="status"></div>
 <script src="engine.js"></script>
 <script src="content.js"></script>
+<script src="content.en.js"></script>
+<script src="i18n.js"></script>
 <script src="fx.js"></script>
 <script src="app.js"></script>
 </body></html>

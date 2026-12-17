@@ -118,12 +118,12 @@ window.NumenFX = (() => {
 
   /* ───── Ритуал расчёта: гиперпрыжок + реальные шаги формул ─────
      steps: [строки формул], final: {n, label}; возвращает Promise, который завершается по окончании или по пропуску. */
-  function ritual(steps, final) {
+  function ritual(steps, final, labels = {}) {
     if (reduced) return Promise.resolve();
     return new Promise(resolve => {
       const el = document.createElement('div');
       el.className = 'ritual';
-      el.innerHTML = '<canvas></canvas><div class="ritual-core"><div class="ritual-kicker">РАСЧЁТ ПО ДАННЫМ</div><div class="ritual-number" id="ritualNumber">·</div><div class="ritual-label" id="ritualLabel"></div><div class="ritual-log" id="ritualLog" aria-live="polite"></div></div><button class="ritual-skip" type="button">Пропустить ›</button>';
+      el.innerHTML = '<canvas></canvas><div class="ritual-core"><div class="ritual-kicker">' + (labels.kicker || '') + '</div><div class="ritual-number" id="ritualNumber">·</div><div class="ritual-label" id="ritualLabel"></div><div class="ritual-log" id="ritualLog" aria-live="polite"></div></div><button class="ritual-skip" type="button">' + (labels.skip || '') + '</button>';
       document.body.appendChild(el);
       document.body.classList.add('noscroll');
       const c = el.querySelector('canvas'), g = c.getContext('2d'), num = el.querySelector('#ritualNumber'), log = el.querySelector('#ritualLog'), label = el.querySelector('#ritualLabel');
